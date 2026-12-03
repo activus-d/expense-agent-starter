@@ -4,7 +4,7 @@ The starter project for a tutorial on building an expense tracking agent with Dj
 
 The project was created from MongoDB's Django project template, so its models use `ObjectId` primary keys. The `tracker` app is already registered, and `tracker/templates/tracker/base.html` holds the page layout and styles.
 
-The completed app is on the `main` branch.
+The completed app is in the [expense-tracking-agent](https://github.com/activus-d/expense-tracking-agent) repository.
 
 This app is for local, single-user learning. It has no login, and its settings aren't safe to deploy.
 
@@ -16,12 +16,14 @@ This app is for local, single-user learning. It has no login, and its settings a
 
 ## Set Up
 
-1. Clone the `starter` branch and enter the folder:
+1. Clone the repository and enter the folder:
 
    ```bash
-   git clone --branch starter https://github.com/activus-d/expense-agent-starter.git
+   git clone https://github.com/activus-d/expense-agent-starter.git
    cd expense-agent-starter
    ```
+
+   To keep your own copy on GitHub, click **Use this template** on the repository page instead, then clone your new repository.
 
 2. Create and activate a virtual environment:
 
