@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Agent</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
+    input[type=text] { width: 100%; box-sizing: border-box; padding: .6rem; font-size: 1rem; }
+    button { margin-top: .6rem; padding: .5rem 1rem; font-size: 1rem; cursor: pointer; }
+    .box { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+    .error { border-color: #b00020; color: #b00020; }
+    .success { border-color: #1b7f3b; color: #1b7f3b; }
+    dt { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Expense Agent</h1>
+  <p>Try "I spent $12 on lunch" or "How much have I spent on food?"</p>
+
+  <form method="post" action="/">
+    {% csrf_token %}
+    <label for="message">Your message</label>
+    <input type="text" id="message" name="message" maxlength="{{ max_length }}" required autofocus>
+    <button type="submit">Send</button>
+  </form>
+
+  {% if saved %}<div class="box success">Expense saved.</div>{% endif %}
+  {% if error %}<div class="box error">{{ error }}</div>{% endif %}
+  {% if reply %}
+    <div class="box">
+      <p><strong>You:</strong> {{ message }}</p>
+      <p><strong>Agent:</strong> {{ reply }}</p>
+    </div>
+  {% endif %}
+
+  {% if proposal %}
+    <form method="post" action="{% url 'save' %}" class="box">
+      {% csrf_token %}
+      <h2>Review this expense</h2>
+      <dl>
+        <dt>Amount</dt><dd>${{ proposal.amount }}</dd>
+        <dt>Category</dt><dd>{{ proposal.category }}</dd>
+        <dt>Description</dt><dd>{{ proposal.description|default:"(none)" }}</dd>
+      </dl>
+      <input type="hidden" name="amount" value="{{ proposal.amount }}">
+      <input type="hidden" name="category" value="{{ proposal.category }}">
+      <input type="hidden" name="description" value="{{ proposal.description }}">
+      <input type="hidden" name="proposal_id" value="{{ proposal.proposal_id }}">
+      <button type="submit">Save</button>
+      <a href="/">Cancel</a>
+    </form>
+  {% endif %}
+</body>
+</html>

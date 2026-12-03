@@ -1,0 +1,4 @@
+Django==6.1.4
+pymongo==4.20.2
+ollama==0.6.4
+python-dotenv==1.2.4
