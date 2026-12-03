@@ -5,7 +5,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+# override=True rereads .env when the server reloads, so a new connection
+# string takes effect without stopping the server.
+load_dotenv(BASE_DIR / ".env", override=True)
 
 SECRET_KEY = "local-tutorial-key-not-for-production"
 DEBUG = True
