@@ -86,44 +86,7 @@
       <p>Try "I spent $12 on lunch" or "How much have I spent on food?"</p>
       <p id="message-help">The agent doesn't remember earlier messages, so put everything in one message.</p>
     </header>
-
-    <form method="post" action="/" class="box">
-      {% csrf_token %}
-      <label for="message">Your message</label>
-      <div class="message-controls">
-        <input type="text" id="message" name="message" maxlength="{{ max_length }}" aria-describedby="message-help" required>
-        <button type="submit">Send</button>
-      </div>
-    </form>
-
-    {% if saved %}<div class="box success" role="status">Expense saved.</div>{% endif %}
-    {% if error %}<div class="box error" role="alert">{{ error }}</div>{% endif %}
-    {% if reply %}
-      <div class="box">
-        <p><strong>You:</strong> {{ message }}</p>
-        <p><strong>Agent:</strong> {{ reply }}</p>
-      </div>
-    {% endif %}
-
-    {% if proposal %}
-      <form method="post" action="{% url 'save' %}" class="box" aria-labelledby="review-heading">
-        {% csrf_token %}
-        <h2 id="review-heading">Review this expense</h2>
-        <dl>
-          <dt>Amount</dt><dd>${{ proposal.amount }}</dd>
-          <dt>Category</dt><dd>{{ proposal.category }}</dd>
-          <dt>Description</dt><dd>{{ proposal.description|default:"(none)" }}</dd>
-        </dl>
-        <input type="hidden" name="amount" value="{{ proposal.amount }}">
-        <input type="hidden" name="category" value="{{ proposal.category }}">
-        <input type="hidden" name="description" value="{{ proposal.description }}">
-        <input type="hidden" name="proposal_id" value="{{ proposal.proposal_id }}">
-        <div class="actions">
-          <button type="submit">Save</button>
-          <a href="/">Cancel</a>
-        </div>
-      </form>
-    {% endif %}
+    {% block content %}{% endblock %}
   </main>
 </body>
 </html>

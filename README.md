@@ -1,6 +1,10 @@
-# Expense agent starter
+# Expense Tracking Agent Starter
 
-A starter app for a tutorial on building an expense tracking agent with Python and MongoDB. The Django page is ready. You write the agent in three files: `tracker/db.py`, `tracker/tools.py`, and `tracker/agent.py`.
+The starter project for a tutorial on building an expense tracking agent with Django and MongoDB. It holds the Django setup the tutorial doesn't teach. You add the MongoDB connection, the model, the forms, the agent, the views, and the page template.
+
+The project was created from MongoDB's Django project template, so its models use `ObjectId` primary keys. The `tracker` app is already registered, and `tracker/templates/tracker/base.html` holds the page layout and styles.
+
+The completed app is on the `main` branch.
 
 This app is for local, single-user learning. It has no login, and its settings aren't safe to deploy.
 
@@ -10,21 +14,16 @@ This app is for local, single-user learning. It has no login, and its settings a
 - [Ollama](https://ollama.com/download), with the `qwen3:4b-instruct` model (a 2.5 GB download)
 - A MongoDB Atlas cluster, such as a free cluster, with your IP address on its access list
 
-## Set up
+## Set Up
 
-1. Fork this repository, then clone your fork:
-
-   ```bash
-   git clone https://github.com/<YOUR-USERNAME>/expense-agent-starter.git
-   ```
-
-2. Enter the folder:
+1. Clone the `starter` branch and enter the folder:
 
    ```bash
+   git clone --branch starter https://github.com/activus-d/expense-agent-starter.git
    cd expense-agent-starter
    ```
 
-3. Create and activate a virtual environment:
+2. Create and activate a virtual environment:
 
    ```bash
    python3 -m venv venv
@@ -33,28 +32,16 @@ This app is for local, single-user learning. It has no login, and its settings a
 
    On Windows, activate it with `venv\Scripts\activate`.
 
-4. Install the packages:
+3. Install the packages:
 
    ```bash
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
 
-5. Download the model:
-
-   ```bash
-   ollama pull qwen3:4b-instruct
-   ```
-
-6. Copy the example environment file, then add your Atlas connection string to `.env`:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-7. Start the server:
+4. Start the server:
 
    ```bash
    python manage.py runserver
    ```
 
-Open <http://127.0.0.1:8000/>. Until you build the agent, it replies that it isn't connected.
+Open <http://127.0.0.1:8000/>. Until you add the app's views, Django shows its default welcome page.
